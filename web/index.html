@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Subtitle Timing Check</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#224be0"/><path d="M8 14h10m3 0h5M8 20h5m3 0h10" stroke="white" stroke-width="3.4" stroke-linecap="round"/></svg>Subtitle Timing Check</div>
+  <div class="actions"><span class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><span data-i="private">Files stay on your device</span></span>
+  <button id="lang" lang="hi">हिन्दी</button></div>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1 data-i="title">Check subtitle timing</h1>
+    <p data-i="intro">Spot overlaps, check reading speed and shift all captions together.</p></div>
+    <div class="actions">
+      <button id="sample" data-i="sample">Load sample</button>
+      <button class="primary" id="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></svg><span data-i="open">Open SRT or VTT</span></button>
+      <input type="file" id="file" accept=".vtt,.srt" hidden>
+    </div>
+  </div>
+  <div id="loadError" role="alert" hidden></div>
+  <noscript>This local tool requires JavaScript.</noscript>
+  <section class="track">
+    <div class="filebar"><div><span id="demo" data-i="demo">Sample</span><strong id="name" dir="auto"></strong></div><div class="meta"><span id="count"></span><span id="flags"></span></div></div>
+    <div class="ruler" id="ruler"></div>
+    <div id="strip" aria-hidden="true"></div>
+    <div class="legend"><span data-i="clear">Clear</span><span data-i="review">Review</span><span id="preview"></span></div>
+  </section>
+  <section class="adjust">
+    <div class="offset">
+      <strong data-i="shift">Shift all captions</strong>
+      <select id="direction" aria-label="Direction"><option value="1" data-i="later">Later</option><option value="-1" data-i="earlier">Earlier</option></select>
+      <label class="amount"><input id="ms" type="number" step="1" min="0" max="86400000" value="0" aria-label="Milliseconds">ms</label>
+      <button id="reset" data-i="reset">Reset</button>
+    </div>
+    <button id="download" class="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-i="download">Download copy</span></button>
+    <div id="error" role="alert" hidden></div>
+  </section>
+  <div class="linehead"><h2 data-i="captions">Captions</h2><div class="actions">
+    <button id="filter" aria-pressed="false" data-i="filter">Issues only</button>
+    <button id="report" data-i="report">Save report</button>
+  </div></div>
+  <div id="problems" role="status" hidden></div>
+  <div class="list">
+    <div class="row labels"><span>#</span><span data-i="range">Start → End</span><span data-i="text">Subtitle</span><span data-i="check">Check</span></div>
+    <div id="rows"></div>
+    <div class="pages" id="pages" hidden><button id="prev" data-i="prev">Previous</button><span id="page"></span><button id="next" data-i="next">Next</button></div>
+  </div>
+  <details><summary data-i="help">What gets checked?</summary><p data-i="limits"></p><p data-i="info"></p></details>
+  <footer><span>Subtitle Timing Check · v0.1.0</span><span data-i="drop">Drop a UTF-8 SRT or VTT file anywhere · Up to 5 MiB</span></footer>
+  <div id="status" role="status"></div>
+</main>
+<script src="../src/timing.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

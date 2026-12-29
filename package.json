@@ -1,0 +1,20 @@
+{
+  "name": "@muzammileditor65-max/subtitle-timing-check",
+  "version": "0.1.0",
+  "description": "Check SRT and WebVTT caption timing and shift subtitles locally.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/muzammileditor65-max/subtitle-timing-check.git"
+  },
+  "type": "commonjs",
+  "main": "src/timing.js",
+  "bin": { "cuecheck": "bin/cuecheck.js" },
+  "engines": { "node": ">=18" },
+  "files": ["bin", "src", "web", "examples", "scripts", "test", "CHANGELOG.md", "CONTRIBUTING.md"],
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.js"
+  },
+  "keywords": ["srt", "webvtt", "subtitles", "captions", "timing", "linter", "offline"]
+}
