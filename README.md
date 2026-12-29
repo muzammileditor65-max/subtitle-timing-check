@@ -4,7 +4,7 @@ Check SRT and WebVTT subtitles for timing problems or move every cue by the same
 
 ## Try it offline
 
-1. Open `web/index.html` directly in your browser. No server or installation is required.
+1. [Download the v0.1.0 ZIP](https://github.com/muzammileditor65-max/subtitle-timing-check/archive/refs/tags/v0.1.0.zip), extract the whole folder and open `web/index.html` in a browser. No server or installation is required.
 2. Choose English or Hindi and open a UTF-8 `.srt` or `.vtt` file up to 5 MiB. Try [station.srt](examples/station.srt) to see timing issues or [clean.vtt](examples/clean.vtt) for a clean example.
 3. Review the findings. If all subtitles appear half a second early, select **Later** and enter **500** ms. If they appear half a second late, select **Earlier** and enter **500** ms.
 4. Download the adjusted copy. Your original stays unchanged.
@@ -13,11 +13,19 @@ The browser processes subtitles locally. To carry the tool as a single offline f
 
 **Try the sample.** Cue 3 overlaps cue 2 by 300 ms. Cue 4 lasts just 600 ms. Choose **Issues only** to see both. Choose **Save report** for the original file's JSON findings without dialogue.
 
-**हिन्दी में** — `web/index.html` खोलें और **हिन्दी** चुनें। अपनी SRT या VTT फ़ाइल खोलें। अगर सबटाइटल आधा सेकंड देर से आ रहे हैं तो **पहले** चुनकर **500** लिखें और **कॉपी डाउनलोड करें** दबाएँ। मूल फ़ाइल वैसी ही रहेगी।
+**हिन्दी में** — [ZIP डाउनलोड करें](https://github.com/muzammileditor65-max/subtitle-timing-check/archive/refs/tags/v0.1.0.zip) और पूरा फ़ोल्डर निकालें। `web/index.html` खोलें और **हिन्दी** चुनें। अपनी SRT या VTT फ़ाइल खोलें। अगर सबटाइटल आधा सेकंड देर से आ रहे हैं तो **पहले** चुनकर **500** लिखें और **कॉपी डाउनलोड करें** दबाएँ। मूल फ़ाइल वैसी ही रहेगी।
 
 ## Run from the command line
 
-Use Node.js 18 or newer. From the project root, run either example directly.
+With Node.js 18 or newer, install the CLI directly from the GitHub release and check a local file.
+
+```sh
+npm install --global https://github.com/muzammileditor65-max/subtitle-timing-check/archive/refs/tags/v0.1.0.tar.gz
+cuecheck --version
+cuecheck your-file.srt
+```
+
+To try the CLI without installing it, run these examples from the extracted project folder.
 
 ```sh
 node bin/cuecheck.js examples/station.srt
@@ -69,6 +77,12 @@ With `--json`, the report contains two arrays.
 - Each entry in `errors` includes `file` and `message`.
 
 Each issue includes `index`, `line`, `code` and `message`.
+
+## Project status and feedback
+
+[v0.1.0](https://github.com/muzammileditor65-max/subtitle-timing-check/releases/tag/v0.1.0) is the first public release. [@muzammileditor65-max](https://github.com/muzammileditor65-max) owns the repository and published the release with help from Codex.
+
+If a subtitle file behaves unexpectedly, [open an issue](https://github.com/muzammileditor65-max/subtitle-timing-check/issues/new) with your browser or Node.js version, the result you expected and a short example. Replace private dialogue with invented text and keep the original timestamps.
 
 ## Development
 
